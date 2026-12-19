@@ -109,6 +109,9 @@ async function checkAvailability(): Promise<void> {
   const prevState = loadState();
   const nextState: SavedState = {};
   const newOpenings: Array<{ date: string; remaining: number }> = [];
+  const todayKey = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Phoenix",
+  }).format(new Date()); // YYYY-MM-DD in Arizona local time
 
   for (const month of getTargetMonths(MONTHS_AHEAD)) {
     const startDate = encodeURIComponent(`${month}T00:00:00.000Z`);
@@ -135,6 +138,8 @@ async function checkAvailability(): Promise<void> {
 
     for (const [isoDate, info] of Object.entries(westData.date_availability)) {
       const dateKey = isoDate.slice(0, 10); // YYYY-MM-DD
+      if (dateKey < todayKey) continue;
+
       const remaining = info.remaining ?? 0;
       nextState[dateKey] = remaining;
 
