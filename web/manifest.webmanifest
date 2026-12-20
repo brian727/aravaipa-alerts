@@ -1,0 +1,18 @@
+{
+  "name": "Permit Alerts",
+  "short_name": "PermitAlerts",
+  "description": "Get push notifications when Recreation.gov wilderness permits open up.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#14532d",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
