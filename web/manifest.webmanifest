@@ -1,12 +1,12 @@
 {
-  "name": "Permit Alerts",
-  "short_name": "PermitAlerts",
-  "description": "Get push notifications when Recreation.gov wilderness permits open up.",
+  "name": "Rec.gov Permit Tracker",
+  "short_name": "PermitTracker",
+  "description": "Get alerts on Recreation.gov permit cancellations.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#14532d",
+  "background_color": "#0c2218",
+  "theme_color": "#1b4332",
   "icons": [
     {
       "src": "./icon.svg",
