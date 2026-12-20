@@ -74,10 +74,19 @@ function saveState(state: SavedState): void {
   fs.writeFileSync(STATE_FILE, `${JSON.stringify(state, null, 2)}\n`);
 }
 
+function formatOpeningDate(dateKey: string): string {
+  const day = new Date(`${dateKey}T00:00:00Z`).getUTCDay();
+  if (day === 6) return `${dateKey} (Sat 🌟)`;
+  if (day === 0) return `${dateKey} (Sun 🌟)`;
+  return dateKey;
+}
+
 async function sendAlert(
   openings: Array<{ date: string; remaining: number }>,
 ): Promise<void> {
-  const lines = openings.map((o) => `• ${o.date}: ${o.remaining} spot(s)`);
+  const lines = openings.map(
+    (o) => `• ${formatOpeningDate(o.date)}: ${o.remaining} spot(s)`,
+  );
   const body = `Aravaipa West permit openings detected:\n${lines.join(
     "\n",
   )}\n\nBook: https://www.recreation.gov/permits/${PERMIT_ID}`;
