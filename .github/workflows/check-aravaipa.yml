@@ -31,6 +31,10 @@ jobs:
       - name: Check Aravaipa availability
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
         run: node check-aravaipa.ts
 
       - name: Commit and push updated state
@@ -38,4 +42,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add aravaipa-state.json
+          if [ -f permit-state.json ]; then git add permit-state.json; fi
           git diff --staged --quiet || (git commit -m "Update permit state" && git push)

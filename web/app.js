@@ -1,6 +1,8 @@
-// Configure these once the free backend + VAPID keys are connected:
-const VAPID_PUBLIC_KEY = "";
-const API_URL = "";
+// Public configuration (safe to commit to GitHub Pages)
+const VAPID_PUBLIC_KEY =
+  "BJ2-FiHLbFa5NxuXzBcgfRk7SGRueZ7vpEUteQVhLCtQ5QoUnw5sbSYSEWwF33LgFnAGqC1RCnLBi5tg46jyZUY";
+const SUPABASE_URL = "https://hdmgoqckvubmvgyolboe.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE";
 
 const STORAGE_KEY = "permit-alert-settings";
 
@@ -103,17 +105,39 @@ form.addEventListener("submit", async (e) => {
     swRegistration = await navigator.serviceWorker.register("./sw.js");
   }
 
-  if (VAPID_PUBLIC_KEY && API_URL) {
+  if (
+    VAPID_PUBLIC_KEY &&
+    SUPABASE_URL &&
+    SUPABASE_PUBLISHABLE_KEY &&
+    !SUPABASE_PUBLISHABLE_KEY.startsWith("PASTE_")
+  ) {
     const subscription = await swRegistration.pushManager.subscribe({
       userVisibleOnly: true,
       applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY),
     });
 
-    const res = await fetch(API_URL, {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/subscriptions`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ settings, subscription }),
+      headers: {
+        "Content-Type": "application/json",
+        apikey: SUPABASE_PUBLISHABLE_KEY,
+        Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+        Prefer: "return=minimal",
+      },
+      body: JSON.stringify({
+        permit_id: settings.permitId,
+        division_id: settings.divisionId,
+        min_spots: settings.minSpots,
+        weekends_only: settings.weekendsOnly,
+        endpoint: subscription.endpoint,
+        push_subscription: subscription.toJSON(),
+      }),
     });
+
+    if (res.status === 409) {
+      setStatus("This device is already subscribed to live push alerts!");
+      return;
+    }
 
     if (!res.ok) {
       setStatus(`Failed to save to server (HTTP ${res.status}).`);
