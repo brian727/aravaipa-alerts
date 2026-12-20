@@ -2,7 +2,7 @@
 const VAPID_PUBLIC_KEY =
   "BJ2-FiHLbFa5NxuXzBcgfRk7SGRueZ7vpEUteQVhLCtQ5QoUnw5sbSYSEWwF33LgFnAGqC1RCnLBi5tg46jyZUY";
 const SUPABASE_URL = "https://hdmgoqckvubmvgyolboe.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_BM2da0qpMXYna1Vj-21bzw_kwuqZBHH";
 
 const STORAGE_KEY = "permit-alert-settings";
 
