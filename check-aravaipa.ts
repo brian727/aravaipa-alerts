@@ -135,14 +135,19 @@ async function sendNtfyAlert(
   }
 }
 
+function supabaseHeaders(key: string): Record<string, string> {
+  const headers: Record<string, string> = { apikey: key };
+  if (key.startsWith("eyJ")) {
+    headers.Authorization = `Bearer ${key}`;
+  }
+  return headers;
+}
+
 async function fetchSubscribers(): Promise<SubscriptionRow[]> {
   if (!SUPABASE_URL || !SUPABASE_SECRET_KEY) return [];
 
   const res = await fetch(`${SUPABASE_URL}/rest/v1/subscriptions?select=*`, {
-    headers: {
-      apikey: SUPABASE_SECRET_KEY,
-      Authorization: `Bearer ${SUPABASE_SECRET_KEY}`,
-    },
+    headers: supabaseHeaders(SUPABASE_SECRET_KEY),
   });
 
   if (!res.ok) {
@@ -160,10 +165,7 @@ async function deleteSubscription(id: string): Promise<void> {
 
   await fetch(`${SUPABASE_URL}/rest/v1/subscriptions?id=eq.${id}`, {
     method: "DELETE",
-    headers: {
-      apikey: SUPABASE_SECRET_KEY,
-      Authorization: `Bearer ${SUPABASE_SECRET_KEY}`,
-    },
+    headers: supabaseHeaders(SUPABASE_SECRET_KEY),
   });
 }
 

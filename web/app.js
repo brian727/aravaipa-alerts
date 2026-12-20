@@ -116,14 +116,18 @@ form.addEventListener("submit", async (e) => {
       applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY),
     });
 
+    const headers = {
+      "Content-Type": "application/json",
+      apikey: SUPABASE_PUBLISHABLE_KEY,
+      Prefer: "return=minimal",
+    };
+    if (SUPABASE_PUBLISHABLE_KEY.startsWith("eyJ")) {
+      headers.Authorization = `Bearer ${SUPABASE_PUBLISHABLE_KEY}`;
+    }
+
     const res = await fetch(`${SUPABASE_URL}/rest/v1/subscriptions`, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        apikey: SUPABASE_PUBLISHABLE_KEY,
-        Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
-        Prefer: "return=minimal",
-      },
+      headers,
       body: JSON.stringify({
         permit_id: settings.permitId,
         division_id: settings.divisionId,
