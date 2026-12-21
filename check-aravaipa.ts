@@ -1,6 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
-import webpush, { type PushSubscription } from "web-push";
+import {
+  sendNotification,
+  setVapidDetails,
+  type PushSubscription,
+} from "web-push";
 
 // --- Configuration ---
 const PERMIT_ID = "251864"; // Aravaipa Canyon Wilderness
@@ -229,7 +233,7 @@ async function checkAvailability(): Promise<void> {
   }
 
   if (webPushEnabled && VAPID_PUBLIC_KEY && VAPID_PRIVATE_KEY) {
-    webpush.setVapidDetails(
+    setVapidDetails(
       VAPID_SUBJECT,
       VAPID_PUBLIC_KEY,
       VAPID_PRIVATE_KEY,
@@ -322,7 +326,7 @@ async function checkAvailability(): Promise<void> {
       });
 
       try {
-        await webpush.sendNotification(sub.push_subscription, payload);
+        await sendNotification(sub.push_subscription, payload);
         console.log(
           `[web-push] Sent ${subOpenings.length} opening(s) to ${sub.id}`,
         );
